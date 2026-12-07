@@ -84,12 +84,19 @@ THEME="happy"
 DIGEST_SAVETO="/var/tmp/"
 DIGEST_ITEMS_LIMIT=0
 DIGEST_LOCALE="cs_CZ.UTF-8"
+DIGEST_MODULES=""
 ```
 
 `DIGEST_LOCALE` selects the language of the digest (system locale, must be installed on the server: `locale -a`).
 
 `DIGEST_ITEMS_LIMIT` sets the default maximum number of items listed in each section
 (`0` = unlimited). Only the listing is shortened — totals and charts still use all data.
+
+`DIGEST_MODULES` is a comma separated list of module ids to include in the report
+(for example `debtors,outcoming_invoices,reminds`). Leave it empty to include all modules
+available for the period. In MultiFlexi it is a `multiset` field edited as a pillbox.
+Unknown ids are ignored with a warning. The list of ids and their descriptions is printed
+by `digest-modules-options [daily|weekly|monthly|yearly|alltime]`.
 
 ## Programmatic usage
 

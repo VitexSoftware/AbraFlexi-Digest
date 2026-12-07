@@ -1,6 +1,6 @@
 {
-  "$schema": "https://raw.githubusercontent.com/VitexSoftware/php-vitexsoftware-multiflexi-core/refs/heads/main/multiflexi.app.schema.json",
-  "schemaVersion": "3.4.0",
+  "$schema": "https://raw.githubusercontent.com/VitexSoftware/php-vitexsoftware-multiflexi-core/refs/heads/main/schema/application.json",
+  "schemaVersion": "3.5.0",
   "uuid": "ff7d9f0e-e829-4a60-b3e6-198c1826c82b",
   "name": {
     "en": "Yearly Digest",
@@ -10,7 +10,7 @@
     "en": "Generate AbraFlexi report every year",
     "cs": "Generovat roční zprávu AbraFlexi"
   },
-  "version": "1.33.1",
+  "version": "1.34.0",
   "author": "Vitex Software",
   "license": "MIT",
   "category": "Analytics",
@@ -182,6 +182,187 @@
         "cs_CZ.UTF-8": "Čeština",
         "en_US.UTF-8": "English"
       }
+    },
+    "DIGEST_MODULES": {
+      "type": "multiset",
+      "description": {
+        "en": "Modules included in the digest",
+        "cs": "Moduly zahrnuté do přehledu"
+      },
+      "hint": {
+        "en": "Leave empty to include all modules",
+        "cs": "Prázdné = zahrnout všechny moduly"
+      },
+      "defval": "",
+      "required": false,
+      "category": "Behavior",
+      "options": [
+        {
+          "value": "debtors",
+          "label": {
+            "en": "Debtors",
+            "cs": "Dlužníci"
+          },
+          "description": {
+            "en": "Analysis of unpaid invoices and overdue amounts by customer",
+            "cs": "Rozbor neuhrazených faktur a částek po splatnosti podle zákazníků"
+          }
+        },
+        {
+          "value": "outcoming_invoices",
+          "label": {
+            "en": "Outgoing Invoices",
+            "cs": "Vydané faktury"
+          },
+          "description": {
+            "en": "Analysis of issued invoices including totals, document types, and currency breakdown",
+            "cs": "Rozbor vydaných faktur včetně součtů, typů dokladů a rozdělení podle měn"
+          }
+        },
+        {
+          "value": "incoming_invoices",
+          "label": {
+            "en": "Incoming invoices",
+            "cs": "Přijaté faktury"
+          },
+          "description": {
+            "en": "Analysis of received invoices including totals by document type and currency",
+            "cs": "Rozbor přijatých faktur včetně součtů podle typu dokladu a měny"
+          }
+        },
+        {
+          "value": "incoming_payments",
+          "label": {
+            "en": "Incoming payments",
+            "cs": "Příchozí platby"
+          },
+          "description": {
+            "en": "Analysis of received bank payments (revenue) by currency",
+            "cs": "Rozbor přijatých bankovních plateb (příjmů) podle měn"
+          }
+        },
+        {
+          "value": "outcoming_payments",
+          "label": {
+            "en": "Outgoing payments",
+            "cs": "Odchozí platby"
+          },
+          "description": {
+            "en": "Analysis of outgoing bank payments (expenses) by currency",
+            "cs": "Rozbor odchozích bankovních plateb (výdajů) podle měn"
+          }
+        },
+        {
+          "value": "new_customers",
+          "label": {
+            "en": "New or updated customers",
+            "cs": "Noví nebo aktualizovaní zákazníci"
+          },
+          "description": {
+            "en": "Contacts created or updated within the analyzed period",
+            "cs": "Kontakty vytvořené nebo upravené v analyzovaném období"
+          }
+        },
+        {
+          "value": "without_email",
+          "label": {
+            "en": "Customers without notification email address",
+            "cs": "Zákazníci bez e-mailové adresy pro upozornění"
+          },
+          "description": {
+            "en": "Contacts missing email address for notifications",
+            "cs": "Kontakty bez e-mailové adresy pro upozornění"
+          }
+        },
+        {
+          "value": "without_tel",
+          "label": {
+            "en": "Customers without notification phone number",
+            "cs": "Zákazníci bez telefonního čísla pro upozornění"
+          },
+          "description": {
+            "en": "Contacts missing phone number for notifications",
+            "cs": "Kontakty bez telefonního čísla pro upozornění"
+          }
+        },
+        {
+          "value": "waiting_income",
+          "label": {
+            "en": "Waiting income",
+            "cs": "Očekávané příjmy"
+          },
+          "description": {
+            "en": "Unpaid outgoing invoices due within the analyzed period",
+            "cs": "Neuhrazené vydané faktury splatné v analyzovaném období"
+          }
+        },
+        {
+          "value": "waiting_payments",
+          "label": {
+            "en": "Waiting payments",
+            "cs": "Očekávané platby"
+          },
+          "description": {
+            "en": "Unpaid incoming invoices due within the analyzed period (amounts we must pay)",
+            "cs": "Neuhrazené přijaté faktury splatné v analyzovaném období (částky k zaplacení)"
+          }
+        },
+        {
+          "value": "reminds",
+          "label": {
+            "en": "Reminders",
+            "cs": "Upomínky"
+          },
+          "description": {
+            "en": "Payment reminders sent within the analyzed period",
+            "cs": "Upomínky odeslané v analyzovaném období"
+          }
+        },
+        {
+          "value": "best_sellers",
+          "label": {
+            "en": "Best selling products",
+            "cs": "Nejprodávanější produkty"
+          },
+          "description": {
+            "en": "Top selling products/services by invoice line items",
+            "cs": "Nejprodávanější produkty a služby podle řádků faktur"
+          }
+        },
+        {
+          "value": "unmatched_payments",
+          "label": {
+            "en": "Unmatched payments",
+            "cs": "Nespárované platby"
+          },
+          "description": {
+            "en": "Incoming payments not matched to any invoice",
+            "cs": "Příchozí platby nespárované s žádnou fakturou"
+          }
+        },
+        {
+          "value": "unmatched_invoices",
+          "label": {
+            "en": "Non-deducted proformas",
+            "cs": "Neodečtené zálohy"
+          },
+          "description": {
+            "en": "Paid proforma invoices not yet fully deducted",
+            "cs": "Uhrazené zálohové faktury, které ještě nejsou plně odečteny"
+          }
+        },
+        {
+          "value": "outcoming_invoices_hidden",
+          "label": {
+            "en": "Issued invoices not notified to the client",
+            "cs": "Vydané faktury neoznámené klientovi"
+          },
+          "description": {
+            "en": "Outgoing invoices with pending or missing email notification",
+            "cs": "Vydané faktury s čekajícím nebo chybějícím e-mailovým upozorněním"
+          }
+        }
+      ]
     }
   },
   "artifacts": [

@@ -16,8 +16,8 @@ declare(strict_types=1);
 namespace AbraFlexi\Digest;
 
 use AbraFlexi\Digest\Providers\AbraFlexiDataProvider;
+use VitexSoftware\DigestModules\Core\ModuleCatalog;
 use VitexSoftware\DigestModules\Core\ModuleRunner;
-use VitexSoftware\DigestModules\Modules;
 use VitexSoftware\DigestRenderer\DigestRenderer;
 
 /**
@@ -32,40 +32,6 @@ use VitexSoftware\DigestRenderer\DigestRenderer;
  */
 class ModularDigestor
 {
-    /** @var array<string, string> Universal modules (all periods) */
-    private const UNIVERSAL_MODULES = [
-        'debtors' => Modules\Debtors::class,
-        'outcoming_invoices' => Modules\OutcomingInvoices::class,
-        'incoming_invoices' => Modules\IncomingInvoices::class,
-        'incoming_payments' => Modules\IncomingPayments::class,
-        'outcoming_payments' => Modules\OutcomingPayments::class,
-        'new_customers' => Modules\NewCustomers::class,
-        'without_email' => Modules\WithoutEmail::class,
-        'without_tel' => Modules\WithoutTel::class,
-        'waiting_income' => Modules\WaitingIncome::class,
-        'waiting_payments' => Modules\WaitingPayments::class,
-        'reminds' => Modules\Reminds::class,
-        'best_sellers' => Modules\BestSellers::class,
-        'unmatched_payments' => Modules\UnmatchedPayments::class,
-        'unmatched_invoices' => Modules\UnmatchedInvoices::class,
-        'outcoming_invoices_hidden' => Modules\OutcomingInvoicesHiddenToCustomer::class,
-    ];
-
-    /** @var array<string, array<string, string>> Period-specific modules */
-    private const PERIOD_MODULES = [
-        'daily' => [],
-        'weekly' => [
-            'weekly_income_chart' => Modules\Weekly\WeeklyIncomeChart::class,
-        ],
-        'monthly' => [
-            'daily_income_chart' => Modules\Monthly\DailyIncomeChart::class,
-        ],
-        'yearly' => [],
-        'alltime' => [
-            'purchase_price_lower_than_sales' => Modules\AllTime\PurchasePriceLowerThanSales::class,
-        ],
-    ];
-
     private string $subject;
     private ModuleRunner $moduleRunner;
     private DigestRenderer $renderer;
@@ -85,17 +51,20 @@ class ModularDigestor
     }
 
     /**
-     * Register universal modules plus period-specific ones.
+     * Register the modules available for the period, limited by DIGEST_MODULES (comma separated, empty = all).
      *
      * @param string $periodType daily|weekly|monthly|yearly|alltime
      */
     public function registerModules(string $periodType = 'daily'): self
     {
-        foreach (self::UNIVERSAL_MODULES as $key => $class) {
-            $this->moduleRunner->addModule($key, $class);
+        $available = ModuleCatalog::forPeriod($periodType);
+        $selection = (string) \Ease\Shared::cfg('DIGEST_MODULES', '');
+
+        foreach (ModuleCatalog::unknown($available, $selection) as $unknown) {
+            \Ease\Shared::logger()->addToLog(static::class, sprintf('Unknown digest module "%s" ignored', $unknown), 'warning');
         }
 
-        foreach (self::PERIOD_MODULES[$periodType] ?? [] as $key => $class) {
+        foreach (ModuleCatalog::filter($available, $selection) as $key => $class) {
             $this->moduleRunner->addModule($key, $class);
         }
 
